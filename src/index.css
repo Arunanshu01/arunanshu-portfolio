@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --c-obsidian: 5 5 5;
+    --c-charcoal: 14 14 14;
+    --c-graphite: 26 26 26;
+    --c-ash: 115 115 115;
+    --c-fog: 163 163 163;
+    --c-chalk: 245 245 240;
+    --c-pure: 255 255 255;
+    --grid-line: rgba(245, 245, 240, 0.05);
+    --stroke-main: rgba(245, 245, 240, 0.85);
+    --stroke-dim: rgba(245, 245, 240, 0.25);
+    --scroll-track: #050505;
+    --scroll-thumb: #333333;
+    --scroll-thumb-hover: #F5F5F0;
+    color-scheme: dark;
+  }
+
+  html.light {
+    --c-obsidian: 245 245 240;
+    --c-charcoal: 234 234 228;
+    --c-graphite: 220 220 214;
+    --c-ash: 110 110 106;
+    --c-fog: 74 74 70;
+    --c-chalk: 10 10 10;
+    --c-pure: 0 0 0;
+    --grid-line: rgba(10, 10, 10, 0.06);
+    --stroke-main: rgba(10, 10, 10, 0.85);
+    --stroke-dim: rgba(10, 10, 10, 0.24);
+    --scroll-track: #F5F5F0;
+    --scroll-thumb: #BFBFB8;
+    --scroll-thumb-hover: #0A0A0A;
+    color-scheme: light;
+  }
+
+  html {
+    background-color: rgb(var(--c-obsidian));
+    color: rgb(var(--c-chalk));
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  body {
+    background-color: rgb(var(--c-obsidian));
+    color: rgb(var(--c-chalk));
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  @media (pointer: fine) {
+    body.has-custom-cursor,
+    body.has-custom-cursor a,
+    body.has-custom-cursor button,
+    body.has-custom-cursor input,
+    body.has-custom-cursor textarea {
+      cursor: none;
+    }
+  }
+}
+
+/* Subtle brutalist editorial grain overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Hairline architectural grid background */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Outline brutalist typography */
+.text-stroke-chalk {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--stroke-main);
+}
+
+.text-stroke-dim {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--stroke-dim);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+/* Marquee keyframes */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 42s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee-left,
+.marquee-wrap:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
+
+/* Brutalist hairline underline hover */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
